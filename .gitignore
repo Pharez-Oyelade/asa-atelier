@@ -1,0 +1,43 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/.next-verify/
+/out/
+
+# Production
+/build
+
+# Environment files (never commit Neon DB credentials or Paystack secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs & Debug
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Taste Skill verification artifacts
+.taste-skill/look/
+.taste-skill/paint/
+.taste-skill/chrome-*
+
+# OS
+.DS_Store
+Thumbs.db
+.neon
+
+.agents/
+.taste-skill/
+design-system/
+docs/

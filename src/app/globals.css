@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #141210;
+  --color-on-primary: #F7F3EC;
+  --color-secondary: #3D352E;
+  --color-on-secondary: #F7F3EC;
+  --color-accent: #8C5A3C;
+  --color-accent-soft: #A67C52;
+  --color-on-accent: #F7F3EC;
+  --color-background: #F7F3EC;
+  --color-surface: #EFE9DF;
+  --color-foreground: #141210;
+  --color-card: #EFE9DF;
+  --color-card-foreground: #141210;
+  --color-muted: #E5DDD1;
+  --color-muted-foreground: #5E554B;
+  --color-border: rgba(20, 18, 16, 0.11);
+  --color-border-strong: rgba(20, 18, 16, 0.22);
+  --color-destructive: #9F2D20;
+  --color-on-destructive: #F7F3EC;
+  --color-ring: #8C5A3C;
+}
+
+@theme inline {
+  --color-alabaster: #F7F3EC;
+  --color-raw-silk: #EFE9DF;
+  --color-warm-stone: #E5DDD1;
+  --color-obsidian: #141210;
+  --color-espresso: #3D352E;
+  --color-warm-muted: #5E554B;
+  --color-bronze: #8C5A3C;
+  --color-clay: #A67C52;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline border helpers */
+.border-hairline {
+  border-color: var(--color-border);
+}
+
+.border-hairline-strong {
+  border-color: var(--color-border-strong);
+}
+
+/* Accessible visible focus rings */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Subtle editorial hotspot breathing ring */
+@keyframes atelierPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.hotspot-ring {
+  animation: atelierPulse 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+/* Whisper-slow luxury runway marquee */
+@keyframes atelierMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.atelier-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: atelierMarquee 38s linear infinite;
+  will-change: transform;
+}
+
+.atelier-marquee:hover .atelier-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hotspot-ring {
+    animation: none;
+    opacity: 0.35;
+  }
+  .atelier-marquee-track {
+    animation: none;
+  }
+}

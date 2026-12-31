@@ -1,0 +1,147 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum OrderChannel {
+  PAYSTACK
+  WHATSAPP_CONCIERGE
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  WHATSAPP_INITIATED
+  PAID
+  IN_ATELIER_TAILORING
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+}
+
+model Collection {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  subtitle    String
+  season      String
+  description String
+  heroImage   String
+  isActive    Boolean   @default(true)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id               String            @id @default(cuid())
+  slug             String            @unique
+  name             String
+  subtitle         String
+  category         String            // "Womenswear" | "Co-ed" | "Occasion" | "Resort"
+  description      String
+  craftStory       String            // Provenance & artisan origin
+  fabricNotes      String
+  careGuide        String
+  priceNgn         Int               // Stored in whole Naira
+  batchCode        String            // e.g. "Batch 01"
+  batchTotal       Int               // e.g. 15
+  stockCount       Int               // Remaining units (0 triggers Waitlist mode)
+  sizes            String[]          // ["XS","S","M","L","XL","BESPOKE"]
+  primaryImage     String
+  galleryImages    String[]
+  isFeatured       Boolean           @default(false)
+  collectionId     String
+  collection       Collection        @relation(fields: [collectionId], references: [id])
+  orderItems       OrderItem[]
+  waitlistEntries  WaitlistEntry[]
+  lookbookHotspots LookbookHotspot[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}
+
+model LookbookSpread {
+  id            String            @id @default(cuid())
+  slug          String            @unique
+  title         String
+  caption       String
+  imageUrl      String
+  bundleSavePct Int               @default(10)
+  hotspots      LookbookHotspot[]
+  createdAt     DateTime          @default(now())
+}
+
+model LookbookHotspot {
+  id        String         @id @default(cuid())
+  spreadId  String
+  spread    LookbookSpread @relation(fields: [spreadId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  xPercent  Float          // 0-100 hotspot X coordinate
+  yPercent  Float          // 0-100 hotspot Y coordinate
+  label     String         // e.g. "The Draped Silk Boubou"
+}
+
+model Order {
+  id                String       @id @default(cuid())
+  orderNumber       String       @unique // e.g. "ASA-2601-0042"
+  channel           OrderChannel
+  status            OrderStatus  @default(PENDING_PAYMENT)
+  customerName      String
+  customerEmail     String
+  customerPhone     String
+  shippingZone      String
+  shippingAddress   String
+  city              String
+  country           String
+  currency          String       @default("NGN")
+  subtotalNgn       Int
+  shippingFeeNgn    Int
+  discountNgn       Int          @default(0)
+  totalNgn          Int
+  displayTotal      String       // Formatted total in buyer's chosen currency at checkout
+  paystackReference String?      @unique
+  paystackChannel   String?      // "card" | "bank_transfer" | "ussd" | "simulated_test"
+  whatsappPayload   String?      // Exact pre-filled WhatsApp summary logged for owner
+  items             OrderItem[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model OrderItem {
+  id                  String   @id @default(cuid())
+  orderId             String
+  order               Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId           String
+  product             Product  @relation(fields: [productId], references: [id])
+  productName         String
+  size                String   // Standard size or "BESPOKE"
+  quantity            Int
+  unitPriceNgn        Int
+  isBespoke           Boolean  @default(false)
+  bespokeMeasurements Json?    // { unit: "in"|"cm", height, bustChest, waist, hip, hollowToHem, fitNotes }
+}
+
+model WaitlistEntry {
+  id            String   @id @default(cuid())
+  productId     String
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name          String
+  email         String
+  phone         String?
+  preferredSize String?
+  notifySms     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("OWNER")
+  createdAt    DateTime @default(now())
+}

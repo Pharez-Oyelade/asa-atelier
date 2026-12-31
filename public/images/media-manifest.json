@@ -1,0 +1,177 @@
+{
+  "project": "ASA Atelier — Collection 01: Heritage Draped",
+  "artDirectionSpine": "Sunlit Lagos sandstone plaster & travertine studio, late golden-hour directional window light from left, Contax 645 medium-format film aesthetic",
+  "paintStudy": {
+    "sourceImage": "public/images/hero-campaign.jpg",
+    "mode": "paper",
+    "sampledColors": {
+      "wallLight": "#eee1cf",
+      "sandstoneMid": "#c0b19d",
+      "bronzeUmber": "#72593d",
+      "obsidianInk": "#1c1209"
+    },
+    "contrastRatios": [18.13, 6.43, 12.21],
+    "harmonizedTokens": {
+      "background": "#F7F3EC",
+      "surface": "#EFE9DF",
+      "ink": "#141210",
+      "accent": "#8C5A3C",
+      "accentSoft": "#A67C52"
+    }
+  },
+  "assets": [
+    {
+      "id": "hero-campaign",
+      "path": "/images/hero-campaign.jpg",
+      "role": "Desktop full-bleed campaign hero",
+      "aspect": "16:9",
+      "width": 1344,
+      "height": 756,
+      "bytes": 587876,
+      "objectPosition": "68% 18%",
+      "status": "approved"
+    },
+    {
+      "id": "hero-mobile",
+      "path": "/images/hero-mobile.jpg",
+      "role": "Mobile & 9:16 Reel campaign hero",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 601362,
+      "objectPosition": "50% 20%",
+      "status": "approved"
+    },
+    {
+      "id": "atelier-craft",
+      "path": "/images/atelier-craft.jpg",
+      "role": "Atelier manifesto & textile provenance macro",
+      "aspect": "4:3",
+      "width": 1152,
+      "height": 864,
+      "bytes": 785702,
+      "objectPosition": "50% 50%",
+      "status": "approved"
+    },
+    {
+      "id": "iyalode",
+      "path": "/images/pieces/iyalode.jpg",
+      "role": "Piece 1 — Ìyálóde Draped Adire Silk Boubou",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 668609,
+      "objectPosition": "50% 16%",
+      "status": "approved"
+    },
+    {
+      "id": "oba",
+      "path": "/images/pieces/oba.jpg",
+      "role": "Piece 2 — Ọba Structured Heritage Kaftan",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 598747,
+      "objectPosition": "50% 18%",
+      "status": "approved"
+    },
+    {
+      "id": "aso-ola",
+      "path": "/images/pieces/aso-ola.jpg",
+      "role": "Piece 3 — Aṣọ-Ọlá Sculpted Aso-Oke Wrap Dress",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 588092,
+      "objectPosition": "50% 16%",
+      "status": "approved"
+    },
+    {
+      "id": "irin-ajo",
+      "path": "/images/pieces/irin-ajo.jpg",
+      "role": "Piece 4 — Ìrìn-Àjò Flowing Sandstone Resort Set",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 618929,
+      "objectPosition": "50% 16%",
+      "status": "approved"
+    },
+    {
+      "id": "ewa",
+      "path": "/images/pieces/ewa.jpg",
+      "role": "Piece 5 — Ẹwà Pleated Bronze Column Dress",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 606794,
+      "objectPosition": "50% 16%",
+      "status": "approved"
+    },
+    {
+      "id": "orunmila",
+      "path": "/images/pieces/orunmila.jpg",
+      "role": "Piece 6 — Ọ̀rúnmìlà Heritage Belted Kimono Coat",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 665771,
+      "objectPosition": "50% 16%",
+      "status": "approved"
+    },
+    {
+      "id": "osupa",
+      "path": "/images/pieces/osupa.jpg",
+      "role": "Piece 7 — Òṣùpá Indigo Evening Adire Two-Piece (Sold Out / Waitlist)",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 635882,
+      "objectPosition": "50% 16%",
+      "status": "approved"
+    },
+    {
+      "id": "adun",
+      "path": "/images/pieces/adun.jpg",
+      "role": "Piece 8 — Adùn Tailored Ivory Heritage Tunic Set (temporary studio frame until quota reset)",
+      "aspect": "3:4",
+      "width": 864,
+      "height": 1152,
+      "bytes": 601362,
+      "objectPosition": "50% 18%",
+      "status": "temporary_studio_match"
+    },
+    {
+      "id": "spread-heritage-evening",
+      "path": "/images/lookbook/spread-heritage-evening.jpg",
+      "role": "Lookbook Spread 1 — Heritage Evening (Ìyálóde, Ọ̀rúnmìlà, Ẹwà) — 3-panel editorial triptych",
+      "aspect": "16:9",
+      "width": 1600,
+      "height": 900,
+      "bytes": 270275,
+      "objectPosition": "50% 25%",
+      "hotspots": [
+        { "pieceSlug": "iyalode", "label": "Ìyálóde Draped Adire Silk Boubou", "xPercent": 18, "yPercent": 52 },
+        { "pieceSlug": "orunmila", "label": "Ọ̀rúnmìlà Heritage Belted Kimono Coat", "xPercent": 50, "yPercent": 48 },
+        { "pieceSlug": "ewa", "label": "Ẹwà Pleated Bronze Column Dress", "xPercent": 83, "yPercent": 50 }
+      ],
+      "status": "approved_triptych"
+    },
+    {
+      "id": "spread-lagos-atelier",
+      "path": "/images/lookbook/spread-lagos-atelier.jpg",
+      "role": "Lookbook Spread 2 — Lagos Atelier Co-ed (Ọba, Ìrìn-Àjò, Adùn) — 3-panel editorial triptych",
+      "aspect": "16:9",
+      "width": 1600,
+      "height": 900,
+      "bytes": 237950,
+      "objectPosition": "50% 25%",
+      "hotspots": [
+        { "pieceSlug": "oba", "label": "Ọba Structured Heritage Kaftan", "xPercent": 18, "yPercent": 50 },
+        { "pieceSlug": "irin-ajo", "label": "Ìrìn-Àjò Flowing Sandstone Resort Set", "xPercent": 50, "yPercent": 48 },
+        { "pieceSlug": "adun", "label": "Adùn Tailored Ivory Heritage Tunic Set", "xPercent": 83, "yPercent": 50 }
+      ],
+      "status": "approved_triptych"
+    }
+  ]
+}
